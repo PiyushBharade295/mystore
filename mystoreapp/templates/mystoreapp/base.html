@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+
+
+    <link rel="icon" type="image/jpeg"
+        href="data:image/png;base64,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">
+
+
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+    <!-- Hide scrollbars -->
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        main {
+            overflow-y: auto;
+            height: calc(100vh - 64px);
+            /* Adjust height based on navbar size */
+            scrollbar-width: none;
+            /* For Firefox */
+        }
+
+        main::-webkit-scrollbar {
+            display: none;
+            /* For Chrome, Safari, and Opera */
+        }
+    </style>
+
+    <style>
+        { % block css % } { % endblock % }
+    </style>
+
+    <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white font-sans">
+    {% if message %}<div class="text-center text-red-700 text-4xl font-bold mt-20">Wrong Route</div>{% endif %}
+
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-900 p-2 flex justify-between items-center fixed top-0 left-0 w-full z-10 shadow-lg">
+        <div class="text-white text-2xl font-extrabold flex items-center">
+            <a href="/">MyStore AI</a>
+        </div>
+        <form method="GET" action="{% url 'search_results' %}" class="w-1/3 flex">
+            <input type="text" name="q" placeholder="Search for products..." 
+                   class="w-full px-4 py-2 rounded-l-lg focus:outline-none text-gray-600">
+            <button type="submit" class="bg-yellow-600 text-white px-4 py-2 rounded-r-lg flex items-center">
+                <i class="fa-solid fa-magnifying-glass mr-2"></i> Search
+            </button>
+        </form>
+    </nav>
+    
+
+    <!-- Sidebar and Main Content -->
+    <div class="flex pt-14">
+        <!-- Sidebar -->
+        <aside class="w-1/5 p-4 shadow-lg bg-white text-gray-800">
+            <h2 class="font-bold text-xl mb-4">Categories</h2>
+            <ul class="space-y-1">
+
+                {% if user.is_authenticated %}
+                <li><a href="/"
+                    class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                    <i class="fa-solid fa-house mr-2"></i> Dashboard
+                </a></li>
+                <!-- <li><a href="{% url 'dashboard' %}"
+                    class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                    <i class="fa-solid fa-house mr-2"></i> Dashboard
+                </a></li> -->
+
+                <li><a href="{% url 'chatbot' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-comments mr-2"></i> Chat Bot
+                    </a></li>
+                <li><a href="{% url 'clothing' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-shirt mr-2"></i> Clothing
+                    </a></li>
+                <li><a href="{% url 'ornaments' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-gem mr-2"></i> Ornaments
+                    </a></li>
+                <li><a href="{% url 'shoes' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-shoe-prints mr-2"></i> Shoes
+                    </a></li>
+
+                <li><a href="{% url 'trending' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-bolt mr-2"></i> Trending
+                    </a></li>
+                
+                <!-- <li><a href="{% url 'airecommendations' %}" class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                    <i class="fa-solid fa-robot mr-2"></i> AI Recommendations
+                </a></li> -->
+                <li><a href="{% url 'contact' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-phone mr-2"></i> Contact
+                    </a></li>
+                <li><a href="{% url 'feedback' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-comments mr-2"></i> Feedback
+                    </a></li>
+                <!-- <li><a href="{% url 'pricing' %}" class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                    <i class="fa-solid fa-coins mr-2"></i> Pricing
+                </a></li> -->
+                
+                <li><a href="{% url 'profile' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-user mr-2"></i> Profile : {{ user.username | title }}
+                    </a></li>
+
+
+
+
+                <li><a href="{% url 'user_logout' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
+                    </a></li>
+
+                {% else %}
+
+                <li><a href="{% url 'privacypolicy' %}"
+                    class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                    <i class="fa-solid fa-lock mr-2"></i> Privacy Policy
+                </a></li>
+
+                <li><a href="{% url 'user_login' %}"
+                        class="py-2 px-3 text-gray-700 rounded-md hover:bg-yellow-500 hover:text-white flex items-center">
+                        <i class="fa-solid fa-right-from-bracket mr-2"></i> Login
+                    </a></li>
+
+                {% endif %}
+
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 bg-gray-900 text-white rounded-tl-lg">
+            <div class="pt-4">{% block content %}{% endblock %}</div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center text-sm ">
+        <p>&copy; 2025 MyStore AI. All rights reserved.</p>
+    </footer>
+
+    {% block js %}{% endblock %}
+
+</body>
+
+</html>

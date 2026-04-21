@@ -1,0 +1,144 @@
+{% extends 'mystoreapp/base.html' %}
+{% block title %}MyStore AI | Profile{% endblock %}
+
+{% block content %}
+<div>
+
+    <!-- Profile Header -->
+    <section class="mb-8 flex items-center space-x-6">
+        <img src="data:image/jpeg;base64,{{ Userprofiledata.profilepic }}" alt="Profile Picture" class="p-1 bg-yellow-600 w-32 h-32 rounded-full object-cover">
+        <div>
+            <h1 class="text-3xl font-bold">{{ Userprofiledata.username | title }}</h1>
+            <p class="text-gray-400">Joined in {{ Userprofiledata.timestamp }}</p>
+            <p class="text-gray-400">Email: {{ Userprofiledata.email }}</p>
+        </div>
+    </section>
+
+    <!-- Profile Details -->
+    <section class="mb-8">
+        <h2 class="font-bold text-2xl mb-4">Personal Information</h2>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-md">
+            <p class="mb-4"><strong>Phone:</strong> +91 {{ Userprofiledata.phonenumber }}</p>
+            <p><strong>Bio:</strong> {{ Userprofiledata.biotext }}</p>
+        </div>
+    </section>
+
+    <!-- Transactions Section -->
+    <section class="mb-8">
+        <h2 class="font-bold text-2xl mb-4">Transaction History</h2>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-md">
+            {% if transactions %}
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-yellow-600">
+                            <th class="p-2">Order ID</th>
+                            <th class="p-2">Amount</th>
+                            <th class="p-2">Status</th>
+                            <th class="p-2">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr class="border-t border-gray-600">
+                            <td class="p-2">{{ transaction.order_id }}</td>
+                            <td class="p-2">₹{{ transaction.amount }}</td>
+                            <td class="p-2">{{ transaction.status }}</td>
+                            <td class="p-2">{{ transaction.created_at|date:"d M Y, H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-gray-400">No transactions found.</p>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- Edit Profile Form -->
+    <section id="edit-profile-section" style="display:none;">
+        <h2 class="font-bold text-2xl mb-4">Edit Profile</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="username" class="block text-gray-200">Username</label>
+                <input type="text" id="username" name="username" value="{{ Userprofiledata.username }}" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
+            </div>
+            <div class="mb-4">
+                <label for="bio" class="block text-gray-200">Bio</label>
+                <input type="text" id="bio" name="bio" value="{{ Userprofiledata.biotext }}" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
+            </div>
+            <div class="mb-4">
+                <label for="email" class="block text-gray-200">Email</label>
+                <input type="email" id="email" name="email" value="{{ Userprofiledata.email }}" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
+            </div>
+            <div class="mb-4">
+                <label for="phonenumber" class="block text-gray-200">Phone Number</label>
+                <input type="text" id="phonenumber" name="phonenumber" value="{{ Userprofiledata.phonenumber }}" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white" required>
+            </div>
+            <div class="mb-4">
+                <label for="profile_image" class="block text-gray-200">Profile Image</label>
+                <input type="file" id="profile_image" name="profile_image" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white">
+            </div>
+            <div class="mb-4">
+                <button type="submit" id="saveChangesBtn" class="bg-blue-600 px-6 py-2 rounded-lg text-white" disabled>Save Changes</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Account Actions -->
+    <section>
+        <h2 class="font-bold text-2xl mb-4">Account Actions</h2>
+        <div class="flex space-x-4">
+            <button id="editProfileBtn" class="bg-yellow-600 px-6 py-2 rounded-lg font-semibold"><i class="fa-solid fa-pen mr-2"></i>Edit Profile</button>
+            <a href="{% url 'mygallery' %}" class="bg-red-600 px-6 py-2 rounded-lg font-semibold"><i class="fa-solid fa-images mr-2"></i>My Image Gallery</a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Toggle visibility of the Edit Profile form when button is clicked
+    document.getElementById('editProfileBtn').addEventListener('click', function() {
+        var editProfileSection = document.getElementById('edit-profile-section');
+        if (editProfileSection.style.display === 'none') {
+            editProfileSection.style.display = 'block';
+        } else {
+            editProfileSection.style.display = 'none';
+        }
+    });
+
+    // Track the initial values of the profile fields
+    const initialValues = {
+        username: document.getElementById('username').value,
+        email: document.getElementById('email').value,
+        phonenumber: document.getElementById('phonenumber').value,
+        profile_image: null  // We'll handle file changes separately
+    };
+
+    // Enable/Disable the Save button based on changes
+    const saveButton = document.getElementById('saveChangesBtn');
+
+    function checkForChanges() {
+        const currentUsername = document.getElementById('username').value;
+        const currentEmail = document.getElementById('email').value;
+        const currentPhoneNumber = document.getElementById('phonenumber').value;
+        const currentProfileImage = document.getElementById('profile_image').files.length > 0;
+
+        const isChanged = currentUsername !== initialValues.username ||
+                          currentEmail !== initialValues.email ||
+                          currentPhoneNumber !== initialValues.phonenumber ||
+                          currentProfileImage;
+
+        saveButton.disabled = !isChanged;
+    }
+
+    // Add event listeners to the fields
+    document.getElementById('username').addEventListener('input', checkForChanges);
+    document.getElementById('email').addEventListener('input', checkForChanges);
+    document.getElementById('phonenumber').addEventListener('input', checkForChanges);
+    document.getElementById('profile_image').addEventListener('change', checkForChanges);
+
+</script>
+
+{% endblock %}

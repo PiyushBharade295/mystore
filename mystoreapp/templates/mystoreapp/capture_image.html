@@ -1,0 +1,59 @@
+{% extends 'mystoreapp/base.html' %}
+{% block title %}Capture Image{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Capture Vertical Image with Webcam</h1>
+
+    <!-- Webcam Capture Section -->
+    <div class="mb-6 flex justify-center items-center flex-col relative">
+        <video id="webcam" width="480" height="640" autoplay class="mb-4 relative z-0"></video>
+        <div id="guide" 
+             style="position: absolute; border: 2px dashed red; 
+                    top: 50%; left: 50%; transform: translate(-50%, -50%);
+                    width: 60%; height: 80%; z-index: 10;">
+        </div>
+        <button id="capture-btn" class="bg-green-600 text-white px-6 py-2 rounded-lg mt-4">Capture Image</button>
+
+        <!-- Hidden form for webcam captured image -->
+        <form id="webcam-form" method="POST">
+            {% csrf_token %}
+            <input type="hidden" id="webcam_image" name="webcam_image" required>
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg mt-4">Save Image</button>
+        </form>
+
+        <!-- Hidden Canvas for Image Capture -->
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+</div>
+
+<script>
+    const webcam = document.getElementById('webcam');
+    const canvas = document.getElementById('canvas');
+    const captureButton = document.getElementById('capture-btn');
+    const webcamForm = document.getElementById('webcam-form');
+    const webcamImageInput = document.getElementById('webcam_image');
+
+    // Access the webcam in portrait mode
+    navigator.mediaDevices.getUserMedia({ 
+        video: { width: 480, height: 640, facingMode: "user" } 
+    })
+    .then(stream => {
+        webcam.srcObject = stream;
+    })
+    .catch(error => {
+        alert("Error accessing webcam.");
+    });
+
+    // Capture Image in Vertical Format
+    captureButton.addEventListener('click', () => {
+        const ctx = canvas.getContext('2d');
+        canvas.width = 480;  // Set to portrait width
+        canvas.height = 640; // Set to portrait height
+        ctx.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+
+        const base64Image = canvas.toDataURL('image/jpeg');
+        webcamImageInput.value = base64Image;
+        webcamForm.submit();
+    });
+</script>
+{% endblock %}

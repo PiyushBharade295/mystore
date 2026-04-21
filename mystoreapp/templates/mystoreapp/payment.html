@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+        <img src="{{ product.b64img }}" alt="{{ product.title }}" class="w-full h-80 object-cover rounded-md mb-4">
+
+        <h2 class="text-xl font-bold text-gray-800">{{ product.title }}</h2>
+        <p class="text-gray-600 mt-2">Price: <span class="font-semibold text-lg text-green-500">₹{{ product.price }}</span></p>
+
+        <form method="POST" action="{% url 'createorder' %}" class="mt-4">
+            {% csrf_token %}
+            <input type="hidden" name="pid" value="{{ product.pid }}">
+
+            <button type="submit"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+                Pay Now
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

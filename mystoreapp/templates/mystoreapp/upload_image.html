@@ -1,0 +1,13 @@
+{% extends 'mystoreapp/base.html' %}
+{% block title %}Upload Image{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Upload Image</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="uploaded_image" class="mb-4" accept="image/*" required>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg">Upload Image</button>
+    </form>
+</div>
+{% endblock %}

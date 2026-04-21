@@ -1,0 +1,32 @@
+{% extends 'mystoreapp/base.html' %}
+{% block title %}{{ product.title }} | MyStore AI{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto">
+
+        <div class="flex justify-center gap-12">
+            <!-- Product Image Section (Left) -->
+            <div class="flex-shrink-0 w-1/3">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="rounded-md mb-6 w-full">
+            </div>
+
+            <!-- Product Description Section (Right) -->
+            <div class="max-w-2xl w-2/3 bg-gray-800 p-6 rounded-lg shadow-md overflow-auto" style="max-height: 500px;">
+                <div class="mb-6">
+                    <h2 class="font-bold text-xl mb-2">{{ product.title }}</h2>
+                    <b class="text-yellow-500 mb-2 rounded-md p-1 bg-gray-600">Rs. {{ product.price }}</b>
+                    <a href="/pay/?pid={{ product.pid }}" class="inline-block bg-yellow-500 font-bold ml-20 px-6 py-2 rounded-lg shadow-md hover:bg-yellow-600 transition">Buy Now</a>
+
+                    <p class="text-white pt-4 rounded-md">{{ product.description | safe }}</p>
+                </div>
+
+                <div class="mt-8">
+                    <h2 class="font-bold text-xl mb-4">Details</h2>
+                    <p><strong>Category:</strong> {{ product.category }}</p>
+                    <p><strong>Keywords:</strong> {{ product.keywords }}</p>
+                    <p><strong>Additional Info:</strong> {{ product.metadatajson }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

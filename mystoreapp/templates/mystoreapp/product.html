@@ -1,0 +1,22 @@
+<!-- profile.html -->
+{% extends 'mystoreapp/base.html' %} 
+{% block title %}MyStore AI | Our Products{% endblock %}
+
+{% block content %}
+    {% if pagetitle %}
+    <div class="text-3xl font-bold mb-8 text-center">{{pagetitle}}</div>
+    {% else %}
+    <div class="text-3xl font-bold mb-8 text-center">Our Products</div>
+    {% endif %}
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-4 gap-6">
+        {% for product in products %}
+            <a href="{% url 'product_detail' pid=product.pid %}" class="bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="rounded-md mb-4 mx-auto">
+                <h3 class="text-md font-bold">{{ product.title }}</h3>
+                <p class="text-yellow-500">Rs. {{ product.price }}</p>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}

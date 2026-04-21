@@ -1,0 +1,83 @@
+{% extends 'mystoreapp/base.html' %} 
+{% block title %}MyStore AI | About{% endblock %}
+
+<div>{% block content %} {% load static %}</div>
+
+<div>
+
+    <!-- Try On Button -->
+    <button id="tryOnBtn" class="bg-green-600 text-white p-2 rounded-lg ml-4">Try On</button>
+
+    <!-- Chatbot Window -->
+    <div id="mainchatWindow" class="p-1 h-[440px] overflow-y-auto space-y-4">
+        <div class="bg-gray-700 p-3 rounded-lg mr-40">
+            <p><strong>Bot:</strong> Hello! How can I help you today?</p>
+        </div>
+
+        {% for message in messages %}
+            <div class="bg-blue-600 p-3 rounded-lg text-white ml-40">
+                <p><strong>You:</strong> {{ message.query }}</p>
+            </div>
+
+            <div class="bg-gray-700 p-3 rounded-lg mr-40">
+                <p><strong>Bot:</strong> {{ message.response | safe }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Iframe Container (Initially Hidden) -->
+    <div id="iframeContainer" class="hidden mt-4">
+        <iframe id="tryOnFrame" 
+            src="https://f7c54e01b211c0d122.gradio.live/?__theme=dark"
+            width="100%" height="500px" frameborder="0"></iframe>
+    </div>
+
+    <!-- Input Section -->
+    <form method="POST" class="flex items-center p-4 bg-gray-700 rounded-b-lg">
+        {% csrf_token %}
+        <input type="text" name="username" value="{{ user.username }}" hidden>
+        <input id="userMessage" name="query" type="text" placeholder="Type your message..."
+            class="flex-grow p-2 rounded-lg bg-gray-900 text-white focus:outline-none">
+        <select id="categorySelect" name="category" class="ml-2 p-2 rounded-lg bg-gray-900 text-white">
+            <option value="clothing">Clothing</option>
+            <option value="ornaments">Ornaments</option>
+            <option value="shoes">Shoes</option>
+        </select>
+        <button type="submit" id="sendBtn" class="bg-yellow-600 text-white p-2 rounded-lg ml-4">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </form>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const chatWindow = document.getElementById("mainchatWindow");
+        const tryOnBtn = document.getElementById("tryOnBtn");
+        const iframeContainer = document.getElementById("iframeContainer");
+
+        // Function to scroll to bottom
+        function scrollToBottom() {
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        // Scroll to bottom on page load
+        scrollToBottom();
+
+        // Scroll to bottom when a new message is added
+        const observer = new MutationObserver(scrollToBottom);
+        observer.observe(chatWindow, { childList: true, subtree: true });
+
+        // Try On button click event
+        tryOnBtn.addEventListener("click", function () {
+            // Add 'hidden' class to chat window
+            chatWindow.classList.add("hidden");
+
+            // Show the iframe container
+            iframeContainer.classList.remove("hidden");
+        });
+    });
+</script>
+
+{% endblock %}

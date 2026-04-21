@@ -1,0 +1,43 @@
+{% extends 'mystoreapp/admin/base.html' %}
+{% block title %}MyStore AI | Product List{% endblock %}
+
+{% block content %}
+    <div class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold mb-6 text-center">Product List
+                <a href="{% url 'adminuploadproduct' %}" class="ml-10 p-1 bg-yellow-700 text-gray-100 rounded-md">
+                    Add New Product</a>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {% for product in products %}
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                        <div class="relative">
+                            <img src="{{ product.b64img }}" alt="{{ product.title }}" class="w-full h-48 object-cover rounded-lg mb-4">
+
+                            <!-- Visibility Toggle -->
+                            {% if product.visiblity == 'hide' %}
+                                <span class="absolute top-0 right-0 bg-red-500 text-white px-2 py-1 text-xs rounded-bl-lg">Hidden</span>
+                            {% else %}
+                                <span class="absolute top-0 right-0 bg-green-500 text-white px-2 py-1 text-xs rounded-bl-lg">Visible</span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="text-lg font-semibold">{{ product.title }}</h3>
+                        <!-- <p class="text-sm text-gray-400 mt-2">{{ product.description|slice:":50" }}...</p> -->
+                        <p class="text-sm font-bold mt-2 text-yellow-500">Rs. {{ product.price }}</p>
+                        <p class="text-sm mt-2 text-gray-300">Cat: {{ product.category | title }}</p>
+
+                        <div class="mt-4 flex justify-between">
+                            <a href="{% url 'admineditproduct' product.pid %}" class="text-blue-500 hover:underline">Edit Product</a>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+
+{% endblock %}

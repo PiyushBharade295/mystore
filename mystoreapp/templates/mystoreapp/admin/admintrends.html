@@ -1,0 +1,23 @@
+{% extends 'mystoreapp/admin/base.html' %} {% block title %}MyStore AI | About{% endblock %}
+<div>{% block content %} {% load static %}</div>
+
+<div>
+
+    <div class="text-3xl font-bold mb-8 text-center">ADMIN Trends Page</div>
+
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-4 gap-6">
+        {% for product in products %}
+            <a href="{% url 'product_detail' pid=product.pid %}" class="bg-gray-800 p-6 rounded-lg shadow-md text-center">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="rounded-md mb-4 mx-auto">
+                <h3 class="text-md font-bold">{{ product.title }}</h3>
+                <p class="text-yellow-500">Rs. {{ product.price }}</p>
+            </a>
+        {% endfor %}
+    </div>
+
+
+
+</div>
+{% endblock %}

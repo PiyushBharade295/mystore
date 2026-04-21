@@ -1,0 +1,51 @@
+{% extends 'mystoreapp/admin/base.html' %}
+{% block title %}MyStore AI | Admin Home{% endblock %}
+{% block content %}
+{% load static %}
+
+<body class="flex justify-center items-center min-h-screen bg-gray-100">
+    <div class="w-full p-6">
+        <h2 class="text-center text-2xl font-bold mb-6">Dashboard</h2>
+        
+        <!-- Overall Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-blue-500 text-white shadow-lg rounded-2xl p-6">
+                <div class="flex justify-between items-center">
+                    <span class="font-medium">Total Products</span>
+                </div>
+                <h2 class="text-3xl font-bold mt-4">{{ total_products }}</h2>
+            </div>
+            <div class="bg-green-500 text-white shadow-lg rounded-2xl p-6">
+                <div class="flex justify-between items-center">
+                    <span class="font-medium">Total Categories</span>
+                </div>
+                <h2 class="text-3xl font-bold mt-4">{{ total_categories }}</h2>
+            </div>
+            <div class="bg-yellow-500 text-white shadow-lg rounded-2xl p-6">
+                <div class="flex justify-between items-center">
+                    <span class="font-medium">Total Clicks</span>
+                </div>
+                <h2 class="text-3xl font-bold mt-4">{{ total_clicks }}</h2>
+            </div>
+        </div>
+
+        <!-- Category Wise Product Count -->
+        <div class="mt-8">
+            <h3 class="text-center text-xl font-semibold mb-4">Products Per Category</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for category in category_counts %}
+                <div class="bg-white shadow-lg rounded-2xl p-6 border border-gray-300">
+                    <div class="flex justify-between items-center">
+                        <span class="text-indigo-600 font-medium">{{ category.category | title }}</span>
+                    </div>
+                    <h5 class="text-2xl font-bold mt-2 text-gray-500">{{ category.count }} Products</h5>
+                </div>
+                {% empty %}
+                <p class="text-center w-full col-span-3 text-gray-600">No products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'mystoreapp/base.html' %}
+{% block title %}MyStore AI | Home{% endblock %}
+<div>{% block content %} {% load static %}</div>
+
+<div>
+
+    <!-- Free Delivery Banner -->
+    <div class="bg-yellow-400 text-gray-900 p-6 rounded-lg mb-8 shadow-md">
+        <h2 class="text-3xl font-extrabold">Free Delivery!</h2>
+        <p class="mt-2 text-lg">Don't miss out! Only today, get free Next Day delivery on all of your orders.</p>
+        <br>
+        <a href="{% url 'clothing' %}" class="bg-yellow-600 px-6 py-2 rounded-lg mt-4 font-semibold">Browse Products</a>
+    </div>
+
+    <!-- Popular Categories -->
+    <section class="mb-10">
+        <h2 class="font-bold text-2xl mb-4">Popular Categories ✨</h2>
+        <div class="grid grid-cols-3 gap-6">
+            <a href="{% url 'ornaments' %}" class="block bg-cover bg-center bg-no-repeat p-6 rounded-lg shadow-md text-center text-white transform transition-transform duration-300 hover:scale-105" 
+                style="background-image: url('{% static 'mystoreapp/images/ornaments.jpg' %}'); background-size: cover; background-position: center;">
+                <p class="text-xl font-semibold bg-black bg-opacity-50 rounded-lg p-2 inline-block">Ornaments</p>
+            </a>
+            <a href="{% url 'clothing' %}" class="block bg-cover bg-center bg-no-repeat p-6 rounded-lg shadow-md text-center text-white transform transition-transform duration-300 hover:scale-105" 
+                style="background-image: url('{% static 'mystoreapp/images/cloths.jpg' %}'); background-size: cover; background-position: center;">
+                <p class="text-xl font-semibold bg-black bg-opacity-50 rounded-lg p-2 inline-block">Clothing</p>
+            </a>
+            <a href="{% url 'shoes' %}" class="block bg-cover bg-center bg-no-repeat p-6 rounded-lg shadow-md text-center text-white transform transition-transform duration-300 hover:scale-105" 
+                style="background-image: url('{% static 'mystoreapp/images/sports.jpg' %}'); background-size: cover; background-position: center;">
+                <p class="text-xl font-semibold bg-black bg-opacity-50 rounded-lg p-2 inline-block">Shoes</p>
+            </a>
+        </div>
+    </section>
+
+     <!-- Newly Added Products -->
+     <section class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Newly Added Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in newProducts %}
+            <a href="{% url 'product_detail' product.pid %}" target="_blank" class="bg-white p-4 shadow-lg rounded-lg">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="w-full h-40 object-cover rounded border border-gray-300 ">
+                <p class="text-green-600 font-bold mt-2">Rs. {{ product.price }}</p>
+                <h3 class="mt-2 text-md font-semibold text-gray-500">{{ product.title }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">Trending Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in trendingProducts %}
+            <a href="{% url 'product_detail' product.pid %}" target="_blank" class="bg-white p-4 shadow-lg rounded-lg">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="w-full h-40 object-cover rounded">
+                <p class="text-green-600 font-bold mt-2">Rs. {{ product.price }}</p>
+                <p class="text-sm text-blue-500">Views: {{ product.clickcount }}</p>
+                <h3 class="mt-2 text-lg font-semibold text-gray-500">{{ product.title }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Most Bought Products -->
+    <section>
+        <h2 class="text-2xl font-bold mb-4">Most Bought Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in mostBoughtProducts %}
+            <a href="{% url 'product_detail' product.pid %}" target="_blank" class="bg-white p-4 shadow-lg rounded-lg">
+                <img src="{{ product.b64img }}" alt="{{ product.title }}" class="w-full h-40 object-cover rounded">
+                <p class="text-green-600 font-bold mt-2">Rs. {{ product.price }}</p>
+                <p class="text-sm text-red-500">Purchased: {{ product.buyCount }} times</p>
+                <h3 class="mt-2 text-lg font-semibold text-gray-500">{{ product.title }}</h3>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- AI Recommendations Section -->
+    <!-- <section>
+        <h2 class="font-bold text-2xl mb-4">AI-Powered Recommendations 🤖</h2>
+        <p class="mb-4">Discover products tailored just for you, using advanced AI algorithms!</p>
+        <a href="{% url 'chatbot' %}" class="bg-blue-600 px-6 py-2 rounded-lg text-white">Get Started</a>
+    </section> -->
+
+</div>
+{% endblock %}
