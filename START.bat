@@ -1,46 +1,75 @@
 @echo off
 title MyStore - Starting...
 color 0A
+cls
 
-echo.
-echo  ================================
-echo        MyStore Fashion App
-echo  ================================
+echo ================================================
+echo         MYSTORE - Auto Setup and Launch
+echo ================================================
 echo.
 
-:: Check Python
+:: Check Python is installed
 python --version >nul 2>&1
-if %errorlevel% neq 0 (
-    echo  ERROR: Python is not installed!
-    echo  Please download from: https://www.python.org/downloads/
-    echo  Make sure to tick "Add Python to PATH" during install.
-    echo.
+if errorlevel 1 (
+    echo [ERROR] Python is not installed or not in PATH!
+    echo Please install Python from https://www.python.org/downloads/
+    echo Make sure to check "Add Python to PATH" during installation.
     pause
     exit /b 1
 )
 
+echo [1/4] Python found. Setting up virtual environment...
+echo.
+
 :: Create venv if it doesn't exist
-if not exist "venv\Scripts\activate.bat" (
-    echo  [1/3] Setting up for first time...
-    python -m venv venv
-    call venv\Scripts\activate.bat
-    pip install -r requirements.txt --quiet
-    python manage.py migrate --run-syncdb
-    echo  Setup complete!
+if not exist ".venv\Scripts\python.exe" (
+    echo Creating virtual environment...
+    python -m venv .venv
+    if errorlevel 1 (
+        echo [ERROR] Failed to create virtual environment.
+        pause
+        exit /b 1
+    )
+    echo Virtual environment created!
 ) else (
-    call venv\Scripts\activate.bat
+    echo Virtual environment already exists. Skipping...
 )
-
-echo.
-echo  [OK] Starting server...
-echo  [OK] Opening browser at http://127.0.0.1:8000/
-echo.
-echo  Keep this window open while using the app.
-echo  Close this window to stop the server.
 echo.
 
-:: Open browser after 3 seconds
-start /b cmd /c "timeout /t 3 /nobreak >nul && start http://127.0.0.1:8000/"
+echo [2/4] Installing dependencies (this may take a few minutes on first run)...
+echo.
 
-:: Start Django
-python manage.py runserver --noreload
+:: Install requirements using the venv's pip
+.venv\Scripts\python.exe -m pip install --upgrade pip --quiet
+.venv\Scripts\python.exe -m pip install -r requirements.txt --quiet
+if errorlevel 1 (
+    echo [WARNING] Some packages had issues. Trying with flexible versions...
+    .venv\Scripts\python.exe -m pip install django asgiref sqlparse razorpay requests google-generativeai google-api-python-client cryptography Markdown pydantic tqdm --quiet
+)
+echo Dependencies installed!
+echo.
+
+echo [3/4] Setting up database...
+echo.
+.venv\Scripts\python.exe manage.py migrate --run-syncdb
+echo Database ready!
+echo.
+
+echo [4/4] Starting server...
+echo.
+echo ================================================
+echo   Server running at: http://127.0.0.1:8000/
+echo   Press CTRL+C to stop the server
+echo ================================================
+echo.
+
+:: Open browser after 2 seconds
+start "" timeout /t 2 >nul
+start "" "http://127.0.0.1:8000/"
+
+:: Start Django server
+.venv\Scripts\python.exe manage.py runserver
+
+echo.
+echo Server stopped.
+pause
